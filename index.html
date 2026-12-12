@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISTANBUL TASTE — Turkiyaning Betakror Ta'mlari</title>
+
+  <!-- Google Fonts: Cinzel & Playfair Display for Ottoman Luxury Headings, Plus Jakarta Sans for UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome 6 for Crisp Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              DEFAULT: '#B91C1C',
+              dark: '#991B1B',
+              light: '#DC2626',
+            },
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E6C767',
+              dark: '#B59226',
+            },
+            obsidian: {
+              DEFAULT: '#121212',
+              card: '#1C1C1F',
+              border: '#2E2E32',
+            },
+            beige: {
+              DEFAULT: '#FAF6F0',
+              warm: '#F3ECE1',
+              border: '#E5DAC8',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Playfair Display', 'serif'],
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ISTANBUL TASTE - CUSTOM CSS ARCHITECTURE & THEME TOKENS
+       ========================================================================== */
+    :root {
+      --bg-primary: #FAF6F0;
+      --bg-secondary: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --text-primary: #18181B;
+      --text-secondary: #52525B;
+      --border-color: #E5DAC8;
+      --gold-accent: #D4AF37;
+      --crimson-accent: #B91C1C;
+      --card-shadow: 0 12px 32px -8px rgba(18, 18, 18, 0.08);
+      --gold-glow: 0 0 25px rgba(212, 175, 55, 0.28);
+    }
+
+    html.dark {
+      --bg-primary: #121212;
+      --bg-secondary: #18181B;
+      --bg-card: #1C1C1F;
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --border-color: #2E2E32;
+      --gold-accent: #D4AF37;
+      --crimson-accent: #DC2626;
+      --card-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.55);
+      --gold-glow: 0 0 28px rgba(212, 175, 55, 0.22);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Ottoman Geometric Star Motif Background */
+    .ottoman-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M30 0L37 23L60 30L37 37L30 60L23 37L0 30L23 23Z'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .ottoman-border-gold {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B91C1C;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* Card Hover & Image Zoom Animations */
+    .dish-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-6px);
+      border-color: #D4AF37;
+      box-shadow: var(--card-shadow), var(--gold-glow);
+    }
+
+    .dish-card-img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dish-card:hover .dish-card-img {
+      transform: scale(1.08);
+    }
+
+    /* Hero Carousel Fade & Ken Burns Effect */
+    .hero-slide {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.9s ease-in-out, visibility 0.9s ease-in-out;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .hero-slide.active .hero-bg {
+      animation: kenBurns 12s ease-out forwards;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
+
+    /* Toast Notification Animation */
+    @keyframes slideInRight {
+      from { transform: translateX(110%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Gold Shimmer Button */
+    .btn-gold-shimmer {
+      background: linear-gradient(135deg, #D4AF37 0%, #F0D475 50%, #B59226 100%);
+      color: #121212;
+      transition: all 0.3s ease;
+    }
+    .btn-gold-shimmer:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.45);
+      transform: translateY(-1px);
+    }
+
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+  <!-- ========================================================================
+       1. TOP ANNOUNCEMENT BAR
+       ======================================================================== -->
+  <div class="bg-obsidian text-beige text-xs sm:text-sm py-2 px-4 border-b border-gold/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+        <span data-i18n="top_banner">Toshkent bo'ylab 30–45 daqiqada issiq yetkazib berish • 100% Halol Turk oshxonasi</span>
+      </div>
+      <div class="hidden md:flex items-center gap-5 text-gold-light font-medium">
+        <a href="tel:+998712008899" class="hover:text-white transition flex items-center gap-1.5">
+          <i class="fa-solid fa-phone-volume"></i> +998 (71) 200-88-99
+        </a>
+        <span>|</span>
+        <span>10:00 – 23:30</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. STICKY GLASSMORPHIC NAVBAR
+       ======================================================================== -->
+  <header id="navbar" class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-obsidian/90 border-b border-beige-border dark:border-obsidian-border transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo with Ottoman Crescent & Tulip SVG -->
+        <a href="#home" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-crimson to-crimson-dark flex items-center justify-center shadow-lg border border-gold/60 group-hover:scale-105 transition">
+            <svg class="w-7 h-7 text-gold" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 4C16 10 13 15 13 21C13 26.5 16.2 30 20 32C23.8 30 27 26.5 27 21C27 15 24 10 20 4Z" stroke="currentColor" stroke-width="2.2" fill="rgba(212,175,55,0.2)"/>
+              <path d="M20 9V35M14 25C16.5 27 18.5 28 20 31C21.5 28 23.5 27 26 25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="20" cy="4" r="1.8" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-wider text-crimson dark:text-gold block leading-none">
+              ISTANBUL TASTE
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400 font-semibold">
+              Ottoman Culinary House
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold">
+          <a href="#home" class="nav-link hover:text-crimson dark:hover:text-gold transition py-1" data-i18n="nav_home">Bosh sahifa</a>
+          <a href="#catalog" onclick="filterByNavCategory('main')" class="nav-link hover:text-crimson dark:hover:text-gold transition py-1" data-i18n="nav_dishes">Taomlar</a>
+          <a href="#catalog" onclick="filterByNavCategory('desserts')" class="nav-link hover:text-crimson dark:hover:text-gold transition py-1" data-i18n="nav_desserts">Turk shirinliklari</a>
+          <a href="#catalog" onclick="filterByNavCategory('drinks')" class="nav-link hover:text-crimson dark:hover:text-gold transition py-1" data-i18n="nav_drinks">Ichimliklar</a>
+          <a href="#about" class="nav-link hover:text-crimson dark:hover:text-gold transition py-1" data-i18n="nav_about">Biz haqimizda</a>
+          <a href="#contact" class="nav-link hover:text-crimson dark:hover:text-gold transition py-1" data-i18n="nav_contact">Aloqa</a>
+        </nav>
+
+        <!-- Right Controls: Language, Theme, Wishlist, Cart, Auth -->
+        <div class="flex items-center gap-2 sm:gap-3">
+
+          <!-- Language Selector (UZ / RU / EN) -->
+          <div class="relative">
+            <select id="langSwitcher" aria-label="Language"
+              class="appearance-none bg-beige-warm dark:bg-obsidian-card border border-beige-border dark:border-obsidian-border text-xs sm:text-sm font-bold rounded-xl px-2.5 py-2 pr-7 cursor-pointer focus:outline-none focus:border-gold transition">
+              <option value="uz">🇺🇿 UZ</option>
+              <option value="ru">🇷🇺 RU</option>
+              <option value="en">🇬🇧 EN</option>
+            </select>
+            <i class="fa-solid fa-chevron-down text-[10px] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-500"></i>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button id="themeToggle" type="button" aria-label="Toggle Theme"
+            class="w-10 h-10 rounded-xl bg-beige-warm dark:bg-obsidian-card border border-beige-border dark:border-obsidian-border flex items-center justify-center hover:border-gold transition text-zinc-700 dark:text-gold">
+            <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
+          </button>
+
+          <!-- Favorites / Wishlist Trigger -->
+          <button id="wishlistNavBtn" type="button" onclick="filterByNavCategory('favorites')" aria-label="Favorites"
+            class="relative w-10 h-10 rounded-xl bg-beige-warm dark:bg-obsidian-card border border-beige-border dark:border-obsidian-border flex items-center justify-center hover:border-crimson transition text-crimson">
+            <i class="fa-solid fa-heart text-base"></i>
+            <span id="favBadge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-crimson text-white text-[11px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Shopping Cart Button -->
+          <button id="cartOpenBtn" type="button"
+            class="relative flex items-center gap-2 bg-crimson hover:bg-crimson-dark text-white px-3.5 py-2.5 rounded-xl font-semibold text-sm shadow-md transition active:scale-95">
+            <span>🛒</span>
+            <span class="hidden sm:inline" data-i18n="nav_cart">Savat</span>
+            <span id="cartBadge" class="min-w-[22px] h-5 px-1.5 rounded-full bg-gold text-obsidian text-xs font-extrabold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Auth Button (Login / Register or User Profile) -->
+          <button id="authOpenBtn" type="button"
+            class="hidden md:flex items-center gap-2 border border-gold/80 hover:bg-gold hover:text-obsidian text-zinc-800 dark:text-gold dark:hover:text-obsidian px-4 py-2 rounded-xl font-semibold text-sm transition">
+            <i class="fa-regular fa-user"></i>
+            <span id="authBtnLabel" data-i18n="nav_auth">Kirish / Ro‘yxatdan o‘tish</span>
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button id="mobileMenuBtn" type="button" aria-label="Menu"
+            class="xl:hidden w-10 h-10 rounded-xl bg-beige-warm dark:bg-obsidian-card border border-beige-border dark:border-obsidian-border flex items-center justify-center text-lg">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-white dark:bg-obsidian-card border-t border-beige-border dark:border-obsidian-border px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-beige-warm dark:hover:bg-obsidian font-semibold" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="#catalog" onclick="filterByNavCategory('main'); closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-beige-warm dark:hover:bg-obsidian font-semibold" data-i18n="nav_dishes">Taomlar</a>
+      <a href="#catalog" onclick="filterByNavCategory('desserts'); closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-beige-warm dark:hover:bg-obsidian font-semibold" data-i18n="nav_desserts">Turk shirinliklari</a>
+      <a href="#catalog" onclick="filterByNavCategory('drinks'); closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-beige-warm dark:hover:bg-obsidian font-semibold" data-i18n="nav_drinks">Ichimliklar</a>
+      <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-beige-warm dark:hover:bg-obsidian font-semibold" data-i18n="nav_about">Biz haqimizda</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-beige-warm dark:hover:bg-obsidian font-semibold" data-i18n="nav_contact">Aloqa</a>
+      <div class="pt-2 border-t border-beige-border dark:border-obsidian-border">
+        <button id="mobileAuthBtn" type="button" onclick="openAuthModal(); closeMobileMenu()"
+          class="w-full flex items-center justify-center gap-2 btn-gold-shimmer py-3 rounded-xl font-bold text-sm">
+          <i class="fa-regular fa-user"></i>
+          <span id="mobileAuthBtnLabel" data-i18n="nav_auth">Kirish / Ro‘yxatdan o‘tish</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       3. HERO SECTION & AUTO-PLAYING LUXURY CAROUSEL
+       ======================================================================== -->
+  <section id="home" class="relative h-[560px] sm:h-[640px] lg:h-[700px] overflow-hidden bg-obsidian">
+    <!-- Carousel Slides Container -->
+    <div id="heroSlides" class="relative w-full h-full">
+
+      <!-- Slide 1: Royal Kebab Feast -->
+      <div class="hero-slide active absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1920&q=85"
+             alt="Turkish Kebab Feast"
+             onerror="this.src='https://placehold.co/1920x900/121212/D4AF37?text=ISTANBUL+TASTE'"
+             class="hero-bg w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/75 to-obsidian/30"></div>
+      </div>
+
+      <!-- Slide 2: Authentic Pide & Lahmacun -->
+      <div class="hero-slide absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=85"
+             alt="Grilled Turkish Meats"
+             onerror="this.src='https://placehold.co/1920x900/121212/D4AF37?text=OTTOMAN+GRILL'"
+             class="hero-bg w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/75 to-obsidian/30"></div>
+      </div>
+
+      <!-- Slide 3: Baklava & Turkish Tea -->
+      <div class="hero-slide absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=1920&q=85"
+             alt="Turkish Baklava and Desserts"
+             onerror="this.src='https://placehold.co/1920x900/121212/D4AF37?text=TURKISH+DESSERTS'"
+             class="hero-bg w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/75 to-obsidian/30"></div>
+      </div>
+    </div>
+
+    <!-- Decorative Gold Corner Frame -->
+    <div class="absolute inset-4 sm:inset-8 border border-gold/30 rounded-3xl pointer-events-none z-10"></div>
+
+    <!-- Hero Content Overlay -->
+    <div class="relative z-20 max-w-7xl mx-auto h-full px-6 sm:px-10 flex items-center">
+      <div class="max-w-2xl text-white space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-crimson/90 border border-gold/60 text-gold-light text-xs sm:text-sm font-bold tracking-wider uppercase shadow-lg">
+          <i class="fa-solid fa-crown"></i>
+          <span data-i18n="hero_badge">Istanbuldan Toshkentga — Haqiqiy Usmonli Ta'mi</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight drop-shadow-lg">
+          <span class="text-white" data-i18n="hero_title">Turkiyaning betakror ta'mlari</span>
+        </h1>
+
+        <p class="text-beige-warm/90 text-base sm:text-lg lg:text-xl leading-relaxed font-normal max-w-xl" data-i18n="hero_subtitle">
+          Ko‘mirda pishirilgan shohona kaboblar, qo‘lda ochilgan issiq pide, Antep pistali baklava va an’anaviy turk choyi — barchasi bir zumda dasturxoningizda.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#catalog"
+             class="btn-gold-shimmer px-8 py-4 rounded-2xl font-extrabold text-base sm:text-lg flex items-center gap-3 shadow-2xl">
+            <span data-i18n="hero_cta">Buyurtma berish</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+          <a href="#about"
+             class="px-7 py-4 rounded-2xl font-bold text-base text-white border border-white/40 hover:border-gold hover:bg-white/10 backdrop-blur-sm transition">
+            <span data-i18n="hero_secondary">Restoran haqida</span>
+          </a>
+        </div>
+
+        <!-- Mini Highlights -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg text-xs sm:text-sm">
+          <div>
+            <p class="text-gold font-display font-bold text-lg sm:text-xl">58+</p>
+            <p class="text-zinc-300" data-i18n="hero_stat1">Milliy taomlar</p>
+          </div>
+          <div>
+            <p class="text-gold font-display font-bold text-lg sm:text-xl">100%</p>
+            <p class="text-zinc-300" data-i18n="hero_stat2">Halol go'sht</p>
+          </div>
+          <div>
+            <p class="text-gold font-display font-bold text-lg sm:text-xl">30 daq</p>
+            <p class="text-zinc-300" data-i18n="hero_stat3">Tezkor yetkazish</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel Controls (Arrows & Dots) -->
+    <button id="prevSlide" aria-label="Previous slide"
+      class="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-obsidian/60 hover:bg-crimson text-white border border-gold/50 items-center justify-center transition">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button id="nextSlide" aria-label="Next slide"
+      class="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-obsidian/60 hover:bg-crimson text-white border border-gold/50 items-center justify-center transition">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div id="carouselDots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+      <button data-slide="0" class="dot-btn w-8 h-2.5 rounded-full bg-gold transition-all"></button>
+      <button data-slide="1" class="dot-btn w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+      <button data-slide="2" class="dot-btn w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. TURKISH CUISINE CATALOG SECTION (58+ AUTHENTIC DISHES)
+       ======================================================================== -->
+  <section id="catalog" class="py-16 sm:py-24 ottoman-pattern">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span class="text-crimson dark:text-gold font-bold tracking-[0.2em] uppercase text-xs sm:text-sm" data-i18n="catalog_tag">
+          Shohona Menyu • 58 Xil Milliy Taom
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-zinc-900 dark:text-white" data-i18n="catalog_title">
+          Turk Oshxonasi Katalogi
+        </h2>
+        <div class="flex items-center justify-center gap-3 pt-1">
+          <span class="h-[2px] w-14 bg-gold"></span>
+          <i class="fa-solid fa-star-and-crescent text-crimson dark:text-gold text-lg"></i>
+          <span class="h-[2px] w-14 bg-gold"></span>
+        </div>
+        <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base" data-i18n="catalog_desc">
+          Har bir taom Istanbulning mohir oshpazlari retsepti asosida yangi va sara masalliqlardan tayyorlanadi.
+        </p>
+      </div>
+
+      <!-- Search, Category Tabs & Sort Bar -->
+      <div class="bg-white dark:bg-obsidian-card rounded-3xl p-4 sm:p-6 shadow-lg border border-beige-border dark:border-obsidian-border mb-10 space-y-5">
+
+        <!-- Top Row: Search Input & Sort Select -->
+        <div class="flex flex-col md:flex-row gap-4 justify-between">
+          <!-- Real-Time Search Box -->
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400"></i>
+            <input id="searchInput" type="text"
+              placeholder="Taom nomi yoki tarkibi bo'yicha qidiring (masalan: Adana, Baklava, Pistachio)..."
+              class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold transition" />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-crimson">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-3 shrink-0">
+            <label for="sortSelect" class="text-xs sm:text-sm font-semibold text-zinc-500 dark:text-zinc-400 whitespace-nowrap" data-i18n="sort_label">Saralash:</label>
+            <select id="sortSelect"
+              class="bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border rounded-2xl px-4 py-3.5 text-sm font-semibold focus:outline-none focus:border-gold cursor-pointer">
+              <option value="default" data-i18n="sort_popular">Mashhurligi bo'yicha</option>
+              <option value="price-asc" data-i18n="sort_low">Narx: Arzondan qimmatga</option>
+              <option value="price-desc" data-i18n="sort_high">Narx: Qimmatdan arzonga</option>
+              <option value="name-asc" data-i18n="sort_az">Nomi: A – Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Category Filter Pills -->
+        <div id="categoryTabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+          <button data-cat="all" class="cat-pill active shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold bg-crimson text-white shadow-md transition">
+            <i class="fa-solid fa-utensils mr-1.5"></i> <span data-i18n="cat_all">Barchasi (58)</span>
+          </button>
+          <button data-cat="main" class="cat-pill shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold bg-beige dark:bg-obsidian hover:border-gold border border-transparent transition">
+            🔥 <span data-i18n="cat_main">Asosiy turk taomlari (29)</span>
+          </button>
+          <button data-cat="desserts" class="cat-pill shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold bg-beige dark:bg-obsidian hover:border-gold border border-transparent transition">
+            🍯 <span data-i18n="cat_desserts">Turk shirinliklari (15)</span>
+          </button>
+          <button data-cat="salads" class="cat-pill shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold bg-beige dark:bg-obsidian hover:border-gold border border-transparent transition">
+            🥗 <span data-i18n="cat_salads">Salatlar va gazaklar (13)</span>
+          </button>
+          <button data-cat="drinks" class="cat-pill shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold bg-beige dark:bg-obsidian hover:border-gold border border-transparent transition">
+            ☕ <span data-i18n="cat_drinks">Ichimliklar (8)</span>
+          </button>
+          <button data-cat="favorites" class="cat-pill shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold bg-beige dark:bg-obsidian hover:border-crimson border border-transparent text-crimson transition">
+            ❤️ <span data-i18n="cat_fav">Sevimlilar</span> (<span id="tabFavCount">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Filter Result Counter -->
+      <div class="flex items-center justify-between mb-6 text-sm text-zinc-600 dark:text-zinc-400">
+        <p><span data-i18n="showing_text">Ko'rsatilmoqda:</span> <strong id="visibleCount" class="text-crimson dark:text-gold font-bold">58</strong> <span data-i18n="dishes_unit">ta taom</span></p>
+        <button id="resetFiltersBtn" type="button" class="hidden text-crimson dark:text-gold font-semibold hover:underline">
+          <i class="fa-solid fa-rotate-left mr-1"></i> <span data-i18n="reset_filters">Filtrlarni tozalash</span>
+        </button>
+      </div>
+
+      <!-- Product Grid (Rendered Dynamically by JS) -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+        <!-- Dish cards injected here -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyCatalogState" class="hidden text-center py-16 bg-white dark:bg-obsidian-card rounded-3xl border border-beige-border dark:border-obsidian-border">
+        <div class="w-16 h-16 mx-auto rounded-full bg-crimson/10 text-crimson flex items-center justify-center text-2xl mb-4">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl mb-2" data-i18n="no_results_title">Hech qanday taom topilmadi</h3>
+        <p class="text-zinc-500 dark:text-zinc-400 text-sm mb-5" data-i18n="no_results_desc">Boshqa kalit so'z bilan qidirib ko'ring yoki barcha kategoriyalarni tanlang.</p>
+        <button onclick="resetAllFilters()" class="btn-gold-shimmer px-6 py-2.5 rounded-xl font-bold text-sm" data-i18n="show_all_btn">
+          Barcha taomlarni ko'rish
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. ABOUT US SECTION ("BIZ HAQIMIZDA")
+       ======================================================================== -->
+  <section id="about" class="py-20 bg-white dark:bg-obsidian-card border-y border-beige-border dark:border-obsidian-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Left Visual Collage -->
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden shadow-2xl border-2 border-gold/50">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85"
+                 alt="ISTANBUL TASTE Restaurant Interior"
+                 onerror="this.src='https://placehold.co/900x700/1C1C1F/D4AF37?text=ISTANBUL+TASTE+RESTAURANT'"
+                 class="w-full h-[420px] sm:h-[480px] object-cover" />
+          </div>
+          <!-- Floating Ottoman Badge -->
+          <div class="absolute -bottom-6 -right-3 sm:right-6 bg-obsidian text-white p-5 sm:p-6 rounded-2xl shadow-2xl border border-gold max-w-[240px]">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-10 h-10 rounded-full bg-gold text-obsidian flex items-center justify-center font-bold text-lg">
+                <i class="fa-solid fa-award"></i>
+              </span>
+              <div>
+                <p class="font-display font-bold text-gold text-lg leading-none">15+ Yillik</p>
+                <p class="text-xs text-zinc-300" data-i18n="about_exp">Istanbul tajribasi</p>
+              </div>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed" data-i18n="about_badge_desc">
+              Turkiyaning Gaziantep va Istanbul shaharlaridan kelgan bosh oshpazlar nazorati ostida.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Story & Pillars -->
+        <div class="space-y-6 pt-4 lg:pt-0">
+          <span class="text-crimson dark:text-gold font-bold tracking-[0.2em] uppercase text-xs sm:text-sm" data-i18n="about_tag">
+            Biz Haqimizda • Usmonli An'analari
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-zinc-900 dark:text-white leading-tight" data-i18n="about_title">
+            Har bir luqmada Bosfor nafasi va mehmondo‘stlik ruhi
+          </h2>
+          <p class="text-zinc-600 dark:text-zinc-300 leading-relaxed text-base" data-i18n="about_p1">
+            <strong>ISTANBUL TASTE</strong> — bu shunchaki internet-do‘kon emas, balki asrlar davomida shakllangan boy turk oshxonasi madaniyatini xonadoningizga olib kiruvchi premium gastronomik maskandir.
+          </p>
+          <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm sm:text-base" data-i18n="about_p2">
+            Biz ziravorlarni to‘g‘ridan-to‘g‘ri Turkiyaning mashhur Misir bozoridan, Antep pistalarini Gaziantepdan keltiramiz. Barcha taomlar buyurtma tushgan zahoti tabiiy ko‘mir cho‘g‘ida pishiriladi va maxsus termopaketlarda issiq holda yetkaziladi.
+          </p>
+
+          <!-- 3 Key Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border">
+              <i class="fa-solid fa-fire-flame-curved text-crimson text-xl mb-2"></i>
+              <h4 class="font-bold text-sm mb-1" data-i18n="pillar1_title">Jonli Ko'mir Cho'g'i</h4>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400" data-i18n="pillar1_desc">Haqiqiy mangal ta'mi va xushbo'y hid</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border">
+              <i class="fa-solid fa-certificate text-gold text-xl mb-2"></i>
+              <h4 class="font-bold text-sm mb-1" data-i18n="pillar2_title">100% Halol Sertifikat</h4>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400" data-i18n="pillar2_desc">Faqat yangi va halol go'sht mahsulotlari</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border">
+              <i class="fa-solid fa-truck-fast text-crimson text-xl mb-2"></i>
+              <h4 class="font-bold text-sm mb-1" data-i18n="pillar3_title">Tezkor Yetkazish</h4>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400" data-i18n="pillar3_desc">Issiq saqlovchi maxsus qutilarda</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. CONTACT & RESERVATION SECTION ("ALOQA")
+       ======================================================================== -->
+  <section id="contact" class="py-20 ottoman-pattern">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-crimson dark:text-gold font-bold tracking-[0.2em] uppercase text-xs sm:text-sm" data-i18n="contact_tag">
+          Biz Bilan Bog'laning
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl" data-i18n="contact_title">
+          Aloqa va Savollar
+        </h2>
+        <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base" data-i18n="contact_desc">
+          Katta ziyofatlar uchun buyurtma yoki takliflaringiz bo'lsa, bizga xabar qoldiring.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Contact Info Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="p-6 rounded-3xl bg-white dark:bg-obsidian-card border border-beige-border dark:border-obsidian-border shadow-md flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-crimson/10 text-crimson flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-base mb-1" data-i18n="contact_addr_title">Manzilimiz</h4>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400" data-i18n="contact_addr_val">
+                Toshkent shahri, Amir Temur shoh ko‘chasi, 45-uy (Istanbul Plaza, 1-qavat)
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white dark:bg-obsidian-card border border-beige-border dark:border-obsidian-border shadow-md flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gold/15 text-gold-dark dark:text-gold flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-base mb-1" data-i18n="contact_phone_title">Telefon & Buyurtma Markazi</h4>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">+998 (71) 200-88-99</p>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">+998 (90) 999-88-77</p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white dark:bg-obsidian-card border border-beige-border dark:border-obsidian-border shadow-md flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-crimson/10 text-crimson flex items-center justify-center text-xl shrink-0">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-base mb-1" data-i18n="contact_hours_title">Ish Vaqti</h4>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400" data-i18n="contact_hours_val">Har kuni: 10:00 dan 23:30 gacha (Dam olish kunlarisiz)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Contact Form -->
+        <div class="lg:col-span-7 bg-white dark:bg-obsidian-card p-6 sm:p-8 rounded-3xl border border-beige-border dark:border-obsidian-border shadow-lg">
+          <form id="contactForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="form_name">Ismingiz</label>
+                <input type="text" required placeholder="Alisher Karimov"
+                  class="w-full px-4 py-3 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="form_phone">Telefon raqamingiz</label>
+                <input type="tel" required placeholder="+998 90 123 45 67"
+                  class="w-full px-4 py-3 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-1.5" data-i18n="form_message">Xabaringiz yoki savolingiz</label>
+              <textarea rows="4" required placeholder="Taomlar yoki banket buyurtmasi bo'yicha savolingizni yozing..."
+                class="w-full px-4 py-3 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold"></textarea>
+            </div>
+            <button type="submit" class="w-full sm:w-auto bg-crimson hover:bg-crimson-dark text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span data-i18n="form_send">Xabarni yuborish</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. LUXURY OTTOMAN FOOTER
+       ======================================================================== -->
+  <footer class="bg-obsidian text-zinc-300 border-t-2 border-gold/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        <!-- Brand Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-crimson flex items-center justify-center border border-gold">
+              <i class="fa-solid fa-star-and-crescent text-gold"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl text-gold tracking-wider">ISTANBUL TASTE</span>
+          </div>
+          <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="footer_desc">
+            Turkiyaning boy pazandachilik merosini zamonaviy va tezkor xizmat bilan uyg'unlashtirgan premium milliy taomlar internet-do'koni.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"
+               class="w-10 h-10 rounded-xl bg-obsidian-card border border-obsidian-border hover:border-gold hover:text-gold flex items-center justify-center transition">
+              <i class="fa-brands fa-instagram text-lg"></i>
+            </a>
+            <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram"
+               class="w-10 h-10 rounded-xl bg-obsidian-card border border-obsidian-border hover:border-gold hover:text-gold flex items-center justify-center transition">
+              <i class="fa-brands fa-telegram text-lg"></i>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"
+               class="w-10 h-10 rounded-xl bg-obsidian-card border border-obsidian-border hover:border-gold hover:text-gold flex items-center justify-center transition">
+              <i class="fa-brands fa-facebook-f text-lg"></i>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"
+               class="w-10 h-10 rounded-xl bg-obsidian-card border border-obsidian-border hover:border-gold hover:text-gold flex items-center justify-center transition">
+              <i class="fa-brands fa-youtube text-lg"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display font-bold text-white text-base mb-4" data-i18n="footer_links">Tezkor Havolalar</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-gold transition" data-i18n="nav_home">Bosh sahifa</a></li>
+            <li><a href="#catalog" onclick="filterByNavCategory('main')" class="hover:text-gold transition" data-i18n="nav_dishes">Asosiy turk taomlari</a></li>
+            <li><a href="#catalog" onclick="filterByNavCategory('desserts')" class="hover:text-gold transition" data-i18n="nav_desserts">Turk shirinliklari</a></li>
+            <li><a href="#catalog" onclick="filterByNavCategory('drinks')" class="hover:text-gold transition" data-i18n="nav_drinks">Ichimliklar</a></li>
+            <li><a href="#about" class="hover:text-gold transition" data-i18n="nav_about">Biz haqimizda</a></li>
+          </ul>
+        </div>
+
+        <!-- Popular Dishes -->
+        <div>
+          <h4 class="font-display font-bold text-white text-base mb-4" data-i18n="footer_popular">Mashhur Taomlar</h4>
+          <ul class="space-y-2.5 text-sm text-zinc-400">
+            <li><button onclick="quickSearch('Adana Kebab')" class="hover:text-gold transition">Adana Kebab</button></li>
+            <li><button onclick="quickSearch('Iskender Kebab')" class="hover:text-gold transition">Iskender Kebab</button></li>
+            <li><button onclick="quickSearch('Baklava')" class="hover:text-gold transition">Fıstıklı Baklava</button></li>
+            <li><button onclick="quickSearch('Künefe')" class="hover:text-gold transition">Hatay Künefe</button></li>
+            <li><button onclick="quickSearch('Turkish Coffee')" class="hover:text-gold transition">Türk Kahvesi</button></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="font-display font-bold text-white text-base mb-4" data-i18n="footer_news_title">Maxsus Chegirmalar</h4>
+          <p class="text-sm text-zinc-400 mb-4" data-i18n="footer_news_desc">
+            Yangi taomlar va 20% gacha chegirmalardan birinchi bo'lib xabardor bo'ling.
+          </p>
+          <form id="newsletterForm" class="flex gap-2">
+            <input type="email" required placeholder="Email..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-card border border-obsidian-border text-sm text-white focus:outline-none focus:border-gold" />
+            <button type="submit" class="btn-gold-shimmer px-4 py-2.5 rounded-xl font-bold text-sm shrink-0">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-obsidian-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 ISTANBUL TASTE. Barcha huquqlar himoyalangan.</p>
+        <p class="flex items-center gap-2">
+          <span class="text-gold">★</span> Toshkent • Istanbul Culinary Heritage
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       8. SLIDE-OUT SHOPPING CART DRAWER ("SAVAT")
+       ======================================================================== -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-obsidian-card z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-gold/40">
+    <!-- Cart Header -->
+    <div class="p-5 border-b border-beige-border dark:border-obsidian-border flex items-center justify-between bg-beige dark:bg-obsidian">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">🛒</span>
+        <h3 class="font-display font-bold text-lg" data-i18n="cart_title">Sizning Savatingiz</h3>
+        <span id="drawerCartCount" class="px-2 py-0.5 rounded-full bg-crimson text-white text-xs font-bold">0</span>
+      </div>
+      <button id="cartCloseBtn" class="w-9 h-9 rounded-xl hover:bg-black/10 dark:hover:bg-white/10 flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Cart items rendered dynamically -->
+    </div>
+
+    <!-- Cart Footer Summary & Checkout Trigger -->
+    <div id="cartFooter" class="p-5 border-t border-beige-border dark:border-obsidian-border bg-beige dark:bg-obsidian space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-zinc-500 dark:text-zinc-400">
+          <span data-i18n="cart_subtotal">Taomlar narxi:</span>
+          <span id="cartSubtotal">0 so'm</span>
+        </div>
+        <div class="flex justify-between text-zinc-500 dark:text-zinc-400">
+          <span data-i18n="cart_delivery">Yetkazib berish:</span>
+          <span id="cartDelivery" class="text-emerald-600 font-semibold">15 000 so'm</span>
+        </div>
+        <div class="flex justify-between font-extrabold text-base sm:text-lg pt-2 border-t border-beige-border dark:border-obsidian-border">
+          <span data-i18n="cart_total">Umumiy narx:</span>
+          <span id="cartTotal" class="text-crimson dark:text-gold">0 so'm</span>
+        </div>
+      </div>
+
+      <button id="proceedCheckoutBtn" type="button"
+        class="w-full btn-gold-shimmer py-3.5 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2 shadow-lg">
+        <span data-i18n="checkout_btn">Buyurtmani rasmiylashtirish</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       9. CHECKOUT MODAL ("BUYURTMANI RASMIYLASHTIRISH")
+       ======================================================================== -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-obsidian-card w-full max-w-lg rounded-3xl border border-gold/50 shadow-2xl overflow-hidden animate-fadeIn">
+      <div class="p-5 bg-obsidian text-white flex items-center justify-between border-b border-gold/30">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-bag-shopping text-gold"></i>
+          <h3 class="font-display font-bold text-lg" data-i18n="checkout_modal_title">Buyurtmani Rasmiylashtirish</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="text-zinc-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="checkoutForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1" data-i18n="chk_fullname">Qabul qiluvchi ism-familiyasi *</label>
+          <input id="chkName" type="text" required placeholder="Azizbek Tursunov"
+            class="w-full px-4 py-3 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1" data-i18n="chk_phone">Telefon raqam *</label>
+          <input id="chkPhone" type="tel" required placeholder="+998 90 123 45 67"
+            class="w-full px-4 py-3 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1" data-i18n="chk_address">Yetkazib berish manzili *</label>
+          <input id="chkAddress" type="text" required placeholder="Chilonzor tumani, 7-kvartal, 12-uy, 34-xonadon"
+            class="w-full px-4 py-3 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1.5" data-i18n="chk_payment">To‘lov turi</label>
+          <div class="grid grid-cols-3 gap-2.5 text-xs font-bold">
+            <label class="cursor-pointer">
+              <input type="radio" name="paymentMethod" value="Naqd pul" checked class="peer sr-only" />
+              <div class="p-3 rounded-xl border border-beige-border dark:border-obsidian-border peer-checked:border-gold peer-checked:bg-gold/15 text-center transition">
+                💵 Naqd pul
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="paymentMethod" value="Payme / Click" class="peer sr-only" />
+              <div class="p-3 rounded-xl border border-beige-border dark:border-obsidian-border peer-checked:border-gold peer-checked:bg-gold/15 text-center transition">
+                📱 Payme / Click
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="paymentMethod" value="Uzcard / Humo" class="peer sr-only" />
+              <div class="p-3 rounded-xl border border-beige-border dark:border-obsidian-border peer-checked:border-gold peer-checked:bg-gold/15 text-center transition">
+                💳 Karta orqali
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border flex items-center justify-between">
+          <span class="text-sm font-semibold" data-i18n="chk_pay_total">To'lanadigan summa:</span>
+          <span id="checkoutModalTotal" class="font-display font-extrabold text-lg text-crimson dark:text-gold">0 so'm</span>
+        </div>
+
+        <button type="submit" class="w-full bg-crimson hover:bg-crimson-dark text-white font-extrabold py-3.5 rounded-2xl shadow-lg transition">
+          <i class="fa-solid fa-check-circle mr-1.5"></i>
+          <span data-i18n="chk_confirm">Buyurtmani tasdiqlash</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       10. ORDER SUCCESS CONFIRMATION MODAL
+       ======================================================================== -->
+  <div id="orderSuccessModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-obsidian-card w-full max-w-md rounded-3xl border-2 border-gold p-8 text-center shadow-2xl space-y-5">
+      <div class="w-20 h-20 mx-auto rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-4xl border border-emerald-500/30">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div class="space-y-2">
+        <span id="orderNumberBadge" class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold-dark dark:text-gold text-xs font-bold">
+          Buyurtma #IT-4829
+        </span>
+        <h3 class="font-display font-extrabold text-2xl text-zinc-900 dark:text-white">
+          Buyurtmangiz muvaffaqiyatli qabul qilindi!
+        </h3>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400" data-i18n="order_success_desc">
+          Oshpazlarimiz taomlaringizni tayyorlashni boshladi. Kuryerimiz 30–45 daqiqa ichida manzilingizga yetkazib beradi. Yoqimli ishtaha!
+        </p>
+      </div>
+      <button onclick="closeSuccessModal()" class="w-full btn-gold-shimmer py-3.5 rounded-2xl font-extrabold text-sm">
+        <span data-i18n="continue_shopping">Xaridni davom ettirish</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       11. AUTHENTICATION MODAL (LOGIN & REGISTRATION)
+       ======================================================================== -->
+  <div id="authModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-obsidian-card w-full max-w-md rounded-3xl border border-gold/50 shadow-2xl overflow-hidden">
+
+      <!-- Modal Top Header -->
+      <div class="p-5 bg-obsidian text-white flex items-center justify-between border-b border-gold/30">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-star-and-crescent text-gold"></i>
+          <span class="font-display font-bold tracking-wider">ISTANBUL TASTE</span>
+        </div>
+        <button onclick="closeAuthModal()" class="text-zinc-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Logged-In Profile View (Shown when user is logged in) -->
+      <div id="loggedInView" class="hidden p-6 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-gold/20 text-gold flex items-center justify-center text-2xl font-bold border border-gold">
+          <i class="fa-solid fa-user-check"></i>
+        </div>
+        <div>
+          <h4 id="profileFullName" class="font-display font-bold text-xl">Foydalanuvchi</h4>
+          <p id="profileEmail" class="text-xs text-zinc-500"></p>
+          <p id="profilePhone" class="text-xs text-zinc-500 mt-0.5"></p>
+        </div>
+        <button onclick="logoutUser()" class="w-full py-3 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition">
+          <i class="fa-solid fa-right-from-bracket mr-1.5"></i> <span data-i18n="logout_btn">Tizimdan chiqish</span>
+        </button>
+      </div>
+
+      <!-- Auth Tabs & Forms View -->
+      <div id="authFormsView" class="p-6">
+        <!-- Switch Tabs -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-beige dark:bg-obsidian mb-6">
+          <button id="tabRegisterBtn" type="button" onclick="switchAuthTab('register')"
+            class="py-2.5 rounded-xl text-sm font-bold bg-crimson text-white shadow transition" data-i18n="tab_register">
+            Ro‘yxatdan o‘tish
+          </button>
+          <button id="tabLoginBtn" type="button" onclick="switchAuthTab('login')"
+            class="py-2.5 rounded-xl text-sm font-bold text-zinc-600 dark:text-zinc-300 transition" data-i18n="tab_login">
+            Kirish
+          </button>
+        </div>
+
+        <!-- Validation Alert Banner -->
+        <div id="authErrorBox" class="hidden mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-red-600 dark:text-red-400 text-xs font-semibold"></div>
+
+        <!-- REGISTRATION FORM -->
+        <form id="registerForm" class="space-y-3.5" novalidate>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="reg_fname">Ism *</label>
+              <input id="regFirstName" type="text" required placeholder="Sardor"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="reg_lname">Familiya *</label>
+              <input id="regLastName" type="text" required placeholder="Rahimov"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1" data-i18n="reg_phone">Telefon raqam *</label>
+            <input id="regPhone" type="tel" required placeholder="+998 90 123 45 67"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1">Email *</label>
+            <input id="regEmail" type="email" required placeholder="sardor@example.uz"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1" data-i18n="reg_pass">Parol (kamida 6 ta belgi) *</label>
+            <input id="regPassword" type="password" required placeholder="••••••••"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+          </div>
+
+          <button type="submit" class="w-full btn-gold-shimmer py-3.5 rounded-xl font-extrabold text-sm shadow-md mt-2" data-i18n="reg_submit">
+            Ro‘yxatdan o‘tish
+          </button>
+        </form>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="hidden space-y-4" novalidate>
+          <div>
+            <label class="block text-xs font-bold mb-1" data-i18n="login_id">Email yoki Telefon raqam *</label>
+            <input id="loginIdentifier" type="text" required placeholder="sardor@example.uz"
+              class="w-full px-3.5 py-3 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1" data-i18n="login_pass">Parol *</label>
+            <input id="loginPassword" type="password" required placeholder="••••••••"
+              class="w-full px-3.5 py-3 rounded-xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border text-sm focus:outline-none focus:border-gold" />
+          </div>
+
+          <button type="submit" class="w-full bg-crimson hover:bg-crimson-dark text-white py-3.5 rounded-xl font-extrabold text-sm shadow-md transition" data-i18n="login_submit">
+            Tizimga kirish
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       12. DISH QUICK-VIEW DETAILS MODAL
+       ======================================================================== -->
+  <div id="dishDetailModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div id="dishDetailContent" class="bg-white dark:bg-obsidian-card w-full max-w-2xl rounded-3xl border border-gold/50 shadow-2xl overflow-hidden">
+      <!-- Populated dynamically when a user clicks a dish image or title -->
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       13. TOAST NOTIFICATION CONTAINER
+       ======================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================================================
+       14. JAVASCRIPT APPLICATION ENGINE
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       A. VERIFIED HIGH-RESOLUTION FOOD PHOTOGRAPHY POOL
+       ======================================================================== */
+    const IMG = {
+      kebabSkewer: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80",
+      iskender:    "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+      doner:       "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=80",
+      grilledMeat: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80",
+      pide:        "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80",
+      lahmacun:    "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80",
+      manti:       "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80",
+      menemen:     "https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=800&q=80",
+      kofte:       "https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=80",
+      kumpir:      "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=800&q=80",
+      borek:       "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+      chickenShish:"https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=800&q=80",
+      stew:        "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80",
+      eggplant:    "https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=800&q=80",
+      baklava:     "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80",
+      kunefe:      "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=80",
+      lokum:       "https://images.unsplash.com/photo-1582716401301-b2407dc7563d?auto=format&fit=crop&w=800&q=80",
+      pudding:     "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80",
+      iceCream:    "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=800&q=80",
+      pastrySweet: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
+      salad:       "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+      hummus:      "https://images.unsplash.com/photo-1577906096429-f73c2c312435?auto=format&fit=crop&w=800&q=80",
+      mezze:       "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=800&q=80",
+      dolma:       "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80",
+      ayran:       "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80",
+      tea:         "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80",
+      coffee:      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+      lemonade:    "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
+      pomegranate: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=800&q=80"
+    };
+
+    /* ========================================================================
+       B. COMPLETE DATABASE OF 58 AUTHENTIC TURKISH DISHES
+       ======================================================================== */
+    const DISHES = [
+      // ---------------- 1. ASOSIY TURK TAOMLARI (29 DISHES) ----------------
+      {
+        id: 1,
+        name: "Adana Kebab",
+        category: "main",
+        price: 89000,
+        popular: 100,
+        image: IMG.kebabSkewer,
+        desc: "Adana viloyatining mashhur achchiq ziravorli qo‘y go‘shtidan sixda pishirilgan kabobi.",
+        ingredients: "Qo‘y go‘shti, dumba yog‘i, qizil achchiq qalampir, sarimsoq, lavash, sumaxli piyoz, mangal pomidor."
+      },
+      {
+        id: 2,
+        name: "Iskender Kebab",
+        category: "main",
+        price: 105000,
+        popular: 99,
+        image: IMG.iskender,
+        desc: "Bursaning shohona taomi: yupqa kesilgan doner go‘shti, issiq pomidor sousi, eritilgan sariyog‘ va qatiq.",
+        ingredients: "Mol va qo‘y go‘shti doneri, pide noni, maxsus pomidor sousi, Trabzon sariyog‘i, suzma qatiq."
+      },
+      {
+        id: 3,
+        name: "Doner Kebab",
+        category: "main",
+        price: 68000,
+        popular: 96,
+        image: IMG.doner,
+        desc: "Vertikal mangalda aylanib qizargan suvli go‘sht bo‘laklari, guruch va yangi sabzavotlar bilan.",
+        ingredients: "Marinadlangan mol go‘shti, turk guruchi, fri kartoshkasi, pomidor, bodring, maxsus sous."
+      },
+      {
+        id: 4,
+        name: "Urfa Kebab",
+        category: "main",
+        price: 88000,
+        popular: 92,
+        image: IMG.grilledMeat,
+        desc: "Shanliurfaning achchiq bo‘lmagan, mayin va xushbo‘y ziravorlar bilan tayyorlangan klassik kabobi.",
+        ingredients: "Yangi qo‘y go‘shti, zira, qora murch, bulg‘or qalampiri, lavash, ko‘katlar."
+      },
+      {
+        id: 5,
+        name: "Shish Kebab (Kuzu Şiş)",
+        category: "main",
+        price: 96000,
+        popular: 94,
+        image: IMG.kebabSkewer,
+        desc: "Zaytun moyi va sutda marinadlangan yumshoq qo‘zi go‘shti bo‘laklarining ko‘mirdagi kabobi.",
+        ingredients: "Qo‘zi lahm go‘shti, zaytun moyi, kekik (tog‘ rayhoni), pomidor, achchiq yashil qalampir."
+      },
+      {
+        id: 6,
+        name: "Lahmacun (2 dona)",
+        category: "main",
+        price: 54000,
+        popular: 95,
+        image: IMG.lahmacun,
+        desc: "Tosh pechda pishirilgan yupqa qarsildoq xamir ustida qiymali va ko‘katli turk pitsasi.",
+        ingredients: "Yupqa xamir, mol go‘shti qiymasi, pomidor, petrushka, sarimsoq, limon va sumax."
+      },
+      {
+        id: 7,
+        name: "Kuşbaşılı Pide",
+        category: "main",
+        price: 78000,
+        popular: 93,
+        image: IMG.pide,
+        desc: "Qayiqcha shaklidagi yumshoq turk pidesi — mayda to‘g‘ralgan go‘sht va pishloq bilan.",
+        ingredients: "Xamir, to‘g‘ralgan mol go‘shti, kashar pishlog‘i, pomidor, yashil bulg‘or qalampiri, sariyog‘."
+      },
+      {
+        id: 8,
+        name: "Kayseri Manti",
+        category: "main",
+        price: 72000,
+        popular: 91,
+        image: IMG.manti,
+        desc: "Mayda tugilgan an’anaviy turk mantisi — sarimsoqli qatiq va qizil qalampirli sariyog‘ sousi bilan.",
+        ingredients: "Yupqa xamir, mol go‘shti qiymasi, piyoz, sarimsoqli qatiq, sariyog‘, quritilgan yalpiz, sumax."
+      },
+      {
+        id: 9,
+        name: "Menemen",
+        category: "main",
+        price: 45000,
+        popular: 88,
+        image: IMG.menemen,
+        desc: "Turk nonushtasining qiroli: sersuv pomidor, shirin qalampir va tuxumdan tayyorlangan issiq taom.",
+        ingredients: "Qishloq tuxumi, pishgan pomidor, yashil qalampir, sariyog‘, zaytun moyi, ziravorlar."
+      },
+      {
+        id: 10,
+        name: "İnegöl Köfte",
+        category: "main",
+        price: 79000,
+        popular: 90,
+        image: IMG.kofte,
+        desc: "Bursaning mashhur sersuv va yumshoq kotletlari, piyoz salati va achchiq sous bilan.",
+        ingredients: "Mol va qo‘y go‘shti, piyoz, zira, piyoz salati (piyaz), guruch va mangal sabzavotlar."
+      },
+      {
+        id: 11,
+        name: "Ortaköy Kumpir",
+        category: "main",
+        price: 59000,
+        popular: 87,
+        image: IMG.kumpir,
+        desc: "Istanbulning Ortako‘y sohilidagi mashhur pechda pishirilgan yirik kartoshka — boy masalliqlar bilan.",
+        ingredients: "Yirik kartoshka, sariyog‘, kashar pishlog‘i, zaytun, makkajo‘xori, sosiska, rus salati, souslar."
+      },
+      {
+        id: 12,
+        name: "Su Böreği",
+        category: "main",
+        price: 52000,
+        popular: 86,
+        image: IMG.borek,
+        desc: "Qaynatilgan yupqa xamir qatlamlaridan tayyorlangan oq pishloqli va ko‘katli an’anaviy bo‘rek.",
+        ingredients: "Qo‘lda yoyilgan xamir, turk oq pishlog‘i (Beyaz peynir), petrushka, sariyog‘, sut."
+      },
+      {
+        id: 13,
+        name: "Gözleme (Pishloqli va Ismaloqli)",
+        category: "main",
+        price: 46000,
+        popular: 85,
+        image: IMG.borek,
+        desc: "Saj ustida pishirilgan yupqa qatlama — yangi ismaloq va erigan pishloq solingan.",
+        ingredients: "Yupqa xamir, yangi ismaloq, oq pishloq, kashar pishlog‘i, sariyog‘."
+      },
+      {
+        id: 14,
+        name: "Tavuk Şiş",
+        category: "main",
+        price: 74000,
+        popular: 91,
+        image: IMG.chickenShish,
+        desc: "Qatiq, tomat va ziravorlarda marinadlangan mayin tovuq ko‘kragi kabobi.",
+        ingredients: "Tovuq filesi, turk qatig‘i, zaytun moyi, kekik, bulgur palovi, lavash."
+      },
+      {
+        id: 15,
+        name: "Hünkar Beğendi",
+        category: "main",
+        price: 112000,
+        popular: 94,
+        image: IMG.stew,
+        desc: "Sultonlar taomi: ko‘mirda dudlangan baqlajon pyuresi ustida mayin dimlangan qo‘zi go‘shti.",
+        ingredients: "Qo‘zi go‘shti, dudlangan baqlajon, kashar pishlog‘i, sut, un, sariyog‘, pomidor sousi."
+      },
+      {
+        id: 16,
+        name: "Beyti Sarma Kebab",
+        category: "main",
+        price: 98000,
+        popular: 95,
+        image: IMG.kebabSkewer,
+        desc: "Lavashga o‘ralgan sarimsoqli Adana kabobi, ustidan pomidor sousi va qatiq quyilgan shohona taom.",
+        ingredients: "Qo‘y go‘shti kabobi, yupqa lavash, sarimsoq, petrushka, pomidor sousi, suzma qatiq."
+      },
+      {
+        id: 17,
+        name: "Ali Nazik Kebab",
+        category: "main",
+        price: 102000,
+        popular: 92,
+        image: IMG.stew,
+        desc: "Gaziantep oshxonasidan: sarimsoqli qatiq va dudlangan baqlajon ustida mangalda pishgan go‘sht.",
+        ingredients: "Qo‘y go‘shti, ko‘mirda pishgan baqlajon, sarimsoqli qatiq, qizil qalampirli sariyog‘."
+      },
+      {
+        id: 18,
+        name: "Kuzu Tandır",
+        category: "main",
+        price: 118000,
+        popular: 93,
+        image: IMG.grilledMeat,
+        desc: "Tandirda 6 soat davomida past olovda pishirilgan, suyakdan oson ajraladigan qo‘zi go‘shti.",
+        ingredients: "Qo‘zi bo‘yin va qovurg‘a go‘shti, tog‘ ziravorlari, ichki palov (İç Pilav)."
+      },
+      {
+        id: 19,
+        name: "İmam Bayıldı",
+        category: "main",
+        price: 58000,
+        popular: 84,
+        image: IMG.eggplant,
+        desc: "Zaytun moyida pishirilgan butun baqlajon — piyoz, sarimsoq va pomidorli nachinka bilan.",
+        ingredients: "Baqlajon, zaytun moyi, piyoz, sarimsoq, pomidor, petrushka, yashil qalampir."
+      },
+      {
+        id: 20,
+        name: "Karnıyarık",
+        category: "main",
+        price: 69000,
+        popular: 88,
+        image: IMG.eggplant,
+        desc: "Qovurilgan baqlajon ichiga ziravorli mol go‘shti qiymasi solib pechda pishirilgan klassik taom.",
+        ingredients: "Baqlajon, mol go‘shti qiymasi, pomidor, sarimsoq, yashil qalampir, guruch garniri."
+      },
+      {
+        id: 21,
+        name: "İçli Köfte (3 dona)",
+        category: "main",
+        price: 62000,
+        popular: 89,
+        image: IMG.kofte,
+        desc: "Bulgur qobig‘i ichida yong‘oqli va ziravorli go‘sht qiymasi solingan qarsildoq taom.",
+        ingredients: "Mayda bulgur, mol go‘shti, yong‘oq mag‘zi, piyoz, zira, limon bo‘lagi."
+      },
+      {
+        id: 22,
+        name: "Mersin Tantuni",
+        category: "main",
+        price: 64000,
+        popular: 87,
+        image: IMG.doner,
+        desc: "Mersin usulida sajda mayda qovurilgan go‘sht, sumaxli piyoz va ko‘katlar bilan lavashda.",
+        ingredients: "Mayda to‘g‘ralgan mol go‘shti, paxta yog‘i, qizil qalampir, pomidor, petrushka, lavash."
+      },
+      {
+        id: 23,
+        name: "Çiğ Köfte Dürüm",
+        category: "main",
+        price: 42000,
+        popular: 83,
+        image: IMG.doner,
+        desc: "Maxsus ziravorlar va anor sharbati bilan yo‘g‘rilgan bulgur lavash va salat barglari bilan.",
+        ingredients: "Qora bulgur, isot qalampiri, anor sousi (nar ekşisi), salat bargi, yalpiz, limon."
+      },
+      {
+        id: 24,
+        name: "Testi Kebabı (Ko'za Kabob)",
+        category: "main",
+        price: 125000,
+        popular: 96,
+        image: IMG.stew,
+        desc: "Kappadokiya an’anasi: sopol ko‘zada o‘z sharbatida pishib, dasturxonda sindirib ochiladigan taom.",
+        ingredients: "Qo‘zi go‘shti, marvarid piyoz, sarimsoq, pomidor, bulg‘or qalampiri, sariyog‘."
+      },
+      {
+        id: 25,
+        name: "Konya Etli Ekmek",
+        category: "main",
+        price: 76000,
+        popular: 89,
+        image: IMG.pide,
+        desc: "Konyaning uzun va o‘ta yupqa xamirli, mayin qiymali mashhur go‘shtli noni.",
+        ingredients: "Yupqa xamir, pichoqda maydalangan mol go‘shti, pomidor, yashil qalampir."
+      },
+      {
+        id: 26,
+        name: "Sac Kavurma",
+        category: "main",
+        price: 94000,
+        popular: 91,
+        image: IMG.grilledMeat,
+        desc: "Issiq temir sajda sabzavotlar va tog‘ ziravorlari bilan qovurilgan mayin qo‘zi go‘shti.",
+        ingredients: "Qo‘zi go‘shti, pomidor, achchiq qalampir, kekik, sariyog‘, issiq lavash."
+      },
+      {
+        id: 27,
+        name: "Patlıcan Kebabı",
+        category: "main",
+        price: 92000,
+        popular: 90,
+        image: IMG.kebabSkewer,
+        desc: "Yangi baqlajon bo‘laklari va qo‘y go‘shti qiymasi navbatma-navbat sixga terib pishirilgan kabob.",
+        ingredients: "Baqlajon, qo‘y go‘shti qiymasi, pomidor, sarimsoq, lavash."
+      },
+      {
+        id: 28,
+        name: "Karışık Izgara (Assorti Mangal)",
+        category: "main",
+        price: 155000,
+        popular: 98,
+        image: IMG.iskender,
+        desc: "Adana kabob, qo‘zi shish, tovuq shish, kotlet va qovurg‘adan iborat katta shohona likopcha.",
+        ingredients: "Adana, Kuzu Şiş, Tavuk Şiş, Köfte, qo‘zi qovurg‘a, guruch, bulgur, lavash."
+      },
+      {
+        id: 29,
+        name: "Mercimek Çorbası",
+        category: "main",
+        price: 36000,
+        popular: 89,
+        image: IMG.stew,
+        desc: "Qizil yasmiqdan tayyorlangan mayin turk sho‘rvasi — limon va quritilgan non bo‘laklari bilan.",
+        ingredients: "Qizil yasmiq, sabzi, piyoz, sariyog‘, yalpiz, qizil qalampir, limon."
+      },
+
+      // ---------------- 2. TURK SHIRINLIKLARI (15 DISHES) ----------------
+      {
+        id: 30,
+        name: "Fıstıklı Baklava (4 dona)",
+        category: "desserts",
+        price: 55000,
+        popular: 99,
+        image: IMG.baklava,
+        desc: "Gaziantepning 40 qavatli yupqa xamiri, sof sariyog‘ va zumrad yashil pista bilan tayyorlangan baklava.",
+        ingredients: "Yupqa filo xamiri, Gaziantep pistasi, sariyog‘, tabiiy shakar qiyomi."
+      },
+      {
+        id: 31,
+        name: "Hatay Künefe",
+        category: "desserts",
+        price: 62000,
+        popular: 98,
+        image: IMG.kunefe,
+        desc: "Issiq holda tortiladigan, ichida cho‘ziluvchan tuzsiz pishloq va ustida maydalangan pista bor shirinlik.",
+        ingredients: "Tel kadayif, maxsus Hatay pishlog‘i, sariyog‘, qiyom, Antep pistasi."
+      },
+      {
+        id: 32,
+        name: "Turkish Delight (Lokum Assorti)",
+        category: "desserts",
+        price: 44000,
+        popular: 91,
+        image: IMG.lokum,
+        desc: "Atirgul barglari, anor sharbati, pista va findiq bilan boyitilgan shohona turk loqumi.",
+        ingredients: "Tabiiy meva sharbati, Antep pistasi, findiq, atirgul suvi, kraxmal."
+      },
+      {
+        id: 33,
+        name: "Fırın Sütlaç",
+        category: "desserts",
+        price: 38000,
+        popular: 90,
+        image: IMG.pudding,
+        desc: "Sopol idishda pechda usti qizartirib pishirilgan mayin sutli guruch pudingi.",
+        ingredients: "Yangi sigir suti, guruch, shakar, vanil, qovurilgan findiq."
+      },
+      {
+        id: 34,
+        name: "Kazandibi",
+        category: "desserts",
+        price: 40000,
+        popular: 87,
+        image: IMG.pudding,
+        desc: "Qozon tubida yengil karamellashtirilgan, o‘ziga xos yoqimli ta’mga ega an’anaviy sutli shirinlik.",
+        ingredients: "Sut, guruch uni, shakar, sariyog‘, dolchin."
+      },
+      {
+        id: 35,
+        name: "Tulumba Tatlısı (6 dona)",
+        category: "desserts",
+        price: 35000,
+        popular: 88,
+        image: IMG.pastrySweet,
+        desc: "Tashqi tomoni qarsildoq, ichi esa mayin va shirali oltinrang turk shirinligi.",
+        ingredients: "Xamir, tuxum, sariyog‘, limonli qiyom, maydalangan pista."
+      },
+      {
+        id: 36,
+        name: "Revani",
+        category: "desserts",
+        price: 37000,
+        popular: 84,
+        image: IMG.pastrySweet,
+        desc: "Manniy yormasi va apelsin po‘stlog‘idan tayyorlangan, qiyomga to‘yingan mayin biskvit.",
+        ingredients: "Manniy yormasi, qatiq, tuxum, apelsin sedrasi, kokos qirindisi."
+      },
+      {
+        id: 37,
+        name: "Şekerpare (4 dona)",
+        category: "desserts",
+        price: 36000,
+        popular: 85,
+        image: IMG.pastrySweet,
+        desc: "Og‘izda eriydigan findiqli pechenye ko‘rinishidagi an’anaviy qiyomli shirinlik.",
+        ingredients: "Sariyog‘, manniy yormasi, un, qovurilgan findiq, limonli qiyom."
+      },
+      {
+        id: 38,
+        name: "Maraş Dondurması",
+        category: "desserts",
+        price: 42000,
+        popular: 93,
+        image: IMG.iceCream,
+        desc: "Kahramanmarashning mashhur cho‘ziluvchan echki suti va salepdan tayyorlangan muzqaymog‘i.",
+        ingredients: "Echki suti, tabiiy salep ildizi, shakar, Antep pistasi."
+      },
+      {
+        id: 39,
+        name: "Cevizli Tel Kadayıf",
+        category: "desserts",
+        price: 49000,
+        popular: 89,
+        image: IMG.kunefe,
+        desc: "Oltinrang qovurilgan yupqa kadayif tolalari orasida yong‘oq va shirin qiyom.",
+        ingredients: "Tel kadayif, yong‘oq mag‘zi, sariyog‘, shakar qiyomi, qaymoq."
+      },
+      {
+        id: 40,
+        name: "Gaziantep Katmer",
+        category: "desserts",
+        price: 65000,
+        popular: 95,
+        image: IMG.baklava,
+        desc: "O‘ta yupqa xamir ichida qaymoq va ko‘p miqdorda Antep pistasi bilan pechda pishirilgan shirinlik.",
+        ingredients: "Yupqa xamir, tabiiy qaymoq, yashil Antep pistasi, shakar."
+      },
+      {
+        id: 41,
+        name: "Trileçe (Karamelli)",
+        category: "desserts",
+        price: 43000,
+        popular: 92,
+        image: IMG.pudding,
+        desc: "Uch xil sutga to‘yingan mayin biskvit va ustida oltinrang karamel qatlami.",
+        ingredients: "Biskvit, uch xil sut, qaymoq, uy karameli."
+      },
+      {
+        id: 42,
+        name: "Güllaç",
+        category: "desserts",
+        price: 41000,
+        popular: 83,
+        image: IMG.pudding,
+        desc: "Atirgul suvi va sut bilan namlangan makkajo‘xori yaproqlari, anor donalari va yong‘oq bilan.",
+        ingredients: "Güllaç yaproqlari, iliq sut, atirgul suvi, anor, yong‘oq."
+      },
+      {
+        id: 43,
+        name: "Aşure (Sultonlar Shirinligi)",
+        category: "desserts",
+        price: 39000,
+        popular: 84,
+        image: IMG.pudding,
+        desc: "Bug‘doy, no‘xat, anjir, o‘rik, yong‘oq va anor donalaridan tayyorlangan barakali shirinlik.",
+        ingredients: "Bug‘doy, quritilgan anjir, turshak, mayiz, yong‘oq, dolchin, anor."
+      },
+      {
+        id: 44,
+        name: "İzmir Lokma (8 dona)",
+        category: "desserts",
+        price: 34000,
+        popular: 86,
+        image: IMG.pastrySweet,
+        desc: "Issiq holda dolchin va pista sepib tortiladigan yumaloq qarsildoq shirinliklar.",
+        ingredients: "Xamirturushli xamir, shakar qiyomi, dolchin, pista."
+      },
+
+      // ---------------- 3. SALATLAR VA GAZAKLAR (13 DISHES) ----------------
+      {
+        id: 45,
+        name: "Çoban Salatası",
+        category: "salads",
+        price: 32000,
+        popular: 94,
+        image: IMG.salad,
+        desc: "Mayda kubik shaklida to‘g‘ralgan yangi pomidor, bodring, piyoz va zaytun moyli klassik salat.",
+        ingredients: "Pomidor, bodring, yashil qalampir, qizil piyoz, petrushka, zaytun moyi, anor sousi."
+      },
+      {
+        id: 46,
+        name: "Acılı Ezme",
+        category: "salads",
+        price: 29000,
+        popular: 93,
+        image: IMG.mezze,
+        desc: "Kaboblarning ajralmas hamrohi: pichoqda maydalangan achchiq pomidor, qalampir va anor sousi.",
+        ingredients: "Pomidor, achchiq qalampir, sarimsoq, yalpiz, anor sousi, zaytun moyi."
+      },
+      {
+        id: 47,
+        name: "Haydari",
+        category: "salads",
+        price: 30000,
+        popular: 91,
+        image: IMG.hummus,
+        desc: "Quyuq suzma qatiq, sarimsoq, quritilgan yalpiz va zaytun moyidan tayyorlangan salqin gazak.",
+        ingredients: "Suzma qatiq, oq pishloq, sarimsoq, yalpiz, yong‘oq, zaytun moyi."
+      },
+      {
+        id: 48,
+        name: "Antep Humus",
+        category: "salads",
+        price: 34000,
+        popular: 92,
+        image: IMG.hummus,
+        desc: "No‘xat pyuresi va kunjut pastasi (tahin) asosida tayyorlangan, ustiga sariyog‘ quyilgan gazak.",
+        ingredients: "Qaynatilgan no‘xat, tahin, zaytun moyi, limon sharbati, zira, qizil qalampir."
+      },
+      {
+        id: 49,
+        name: "Mercimek Köftesi (5 dona)",
+        category: "salads",
+        price: 33000,
+        popular: 88,
+        image: IMG.mezze,
+        desc: "Qizil yasmiq va mayda bulgurdan tayyorlangan, salat bargi va limon bilan tortiladigan gazak.",
+        ingredients: "Qizil yasmiq, mayda bulgur, ko‘k piyoz, petrushka, tomat pastasi, limon."
+      },
+      {
+        id: 50,
+        name: "Zeytinyağlı Biber Dolması",
+        category: "salads",
+        price: 39000,
+        popular: 87,
+        image: IMG.dolma,
+        desc: "Ziravorli guruch, mayiz va qarag‘ay yong‘og‘i bilan to‘ldirilgan shirin bulg‘or qalampiri.",
+        ingredients: "Bulg‘or qalampiri, guruch, zaytun moyi, qora smorodina, yalpiz, dolchin."
+      },
+      {
+        id: 51,
+        name: "Yaprak Sarma (8 dona)",
+        category: "salads",
+        price: 41000,
+        popular: 95,
+        image: IMG.dolma,
+        desc: "Tokatning yupqa uzum barglariga qo‘lda o‘ralgan zaytun moyli an’anaviy turk do‘lmasi.",
+        ingredients: "Yupqa uzum bargi, guruch, piyoz, zaytun moyi, yalpiz, limon."
+      },
+      {
+        id: 52,
+        name: "Cacık",
+        category: "salads",
+        price: 26000,
+        popular: 89,
+        image: IMG.hummus,
+        desc: "Mayda to‘g‘ralgan bodring, sarimsoq va yalpizli salqin qatiqli ichimlik-gazak.",
+        ingredients: "Qatiq, yangi bodring, sarimsoq, quritilgan yalpiz, zaytun moyi."
+      },
+      {
+        id: 53,
+        name: "Patlıcan Salatası (Babagannuş)",
+        category: "salads",
+        price: 35000,
+        popular: 90,
+        image: IMG.mezze,
+        desc: "Ko‘mirda dudlangan baqlajon, qizil qalampir va sarimsoqdan tayyorlangan tutunli salat.",
+        ingredients: "Dudlangan baqlajon, qizil bulg‘or qalampiri, sarimsoq, zaytun moyi, limon."
+      },
+      {
+        id: 54,
+        name: "Sigara Böreği (5 dona)",
+        category: "salads",
+        price: 36000,
+        popular: 92,
+        image: IMG.borek,
+        desc: "Ichiga oq pishloq va ko‘kat solib o‘ralgan issiq va qarsildoq naycha bo‘reklar.",
+        ingredients: "Yupqa yufka xamiri, turk oq pishlog‘i, petrushka."
+      },
+      {
+        id: 55,
+        name: "Gavurdağı Salatası",
+        category: "salads",
+        price: 38000,
+        popular: 93,
+        image: IMG.salad,
+        desc: "Mayda to‘g‘ralgan pomidor, yong‘oq mag‘zi va quyuq anor sousi bilan boyitilgan shohona salat.",
+        ingredients: "Pomidor, bodring, yong‘oq, sumax, anor sousi, zaytun moyi."
+      },
+
+      // ---------------- 4. ICHIMLIKLAR (8 DRINKS) ----------------
+      {
+        id: 56,
+        name: "Yayık Ayran (Ko'pikli Ayron)",
+        category: "drinks",
+        price: 18000,
+        popular: 98,
+        image: IMG.ayran,
+        desc: "An’anaviy usulda ko‘pirtirilgan, mis idishda tortiladigan salqin va tetiklashtiruvchi turk ayroni.",
+        ingredients: "Tabiiy qatiq, tog‘ suvi, bir chimdim dengiz tuzi."
+      },
+      {
+        id: 57,
+        name: "Turkish Tea (Rize Çayı)",
+        category: "drinks",
+        price: 15000,
+        popular: 97,
+        image: IMG.tea,
+        desc: "Qora dengizning Rize bog‘laridan terilgan, lola shaklidagi stakanda tortiladigan yoqutrang choy.",
+        ingredients: "Rize qora choyi, toza buloq suvi."
+      },
+      {
+        id: 58,
+        name: "Turkish Coffee (Türk Kahvesi)",
+        category: "drinks",
+        price: 25000,
+        popular: 96,
+        image: IMG.coffee,
+        desc: "Mis jazvada qum ustida pishirilgan, loqum va suv bilan tortiladigan ko‘pikli turk qahvasi.",
+        ingredients: "Mayda yanchilgan arabika qahvasi, suv, bir dona atirgulli loqum."
+      },
+      {
+        id: 59,
+        name: "Osmanlı Salep",
+        category: "drinks",
+        price: 28000,
+        popular: 89,
+        image: IMG.coffee,
+        desc: "Yovvoyi orkide ildizi va issiq sutdan tayyorlangan, ustiga dolchin sepilgan xushbo‘y ichimlik.",
+        ingredients: "Sut, tabiiy salep kukuni, shakar, Seylon dolchini."
+      },
+      {
+        id: 60,
+        name: "Adana Şalgam Suyu",
+        category: "drinks",
+        price: 20000,
+        popular: 86,
+        image: IMG.pomegranate,
+        desc: "Qora sabzi va sholg‘omdan achitib tayyorlangan, kaboblar bilan juda mos keluvchi nordon ichimlik.",
+        ingredients: "Qora sabzi, sholg‘om, bulgur xamirturushi, tuz."
+      },
+      {
+        id: 61,
+        name: "Ev Yapımı Limonata",
+        category: "drinks",
+        price: 24000,
+        popular: 93,
+        image: IMG.lemonade,
+        desc: "Yangi siqilgan limon sharbati va yalpiz barglaridan tayyorlangan uy limonadi.",
+        ingredients: "Yangi limon, yalpiz barglari, shakar siropi, muzdek suv."
+      },
+      {
+        id: 62,
+        name: "Taze Nar Suyu (Anor Sharbati)",
+        category: "drinks",
+        price: 32000,
+        popular: 94,
+        image: IMG.pomegranate,
+        desc: "Buyurtma berilgan zahoti yangi anorlardan siqib beriladigan 100% tabiiy vitaminli sharbat.",
+        ingredients: "100% yangi qizil anor."
+      },
+      {
+        id: 63,
+        name: "Vefa Boza",
+        category: "drinks",
+        price: 26000,
+        popular: 85,
+        image: IMG.ayran,
+        desc: "Tarixiy Usmonli ichimligi — qovurilgan no‘xat (leblebi) va dolchin bilan tortiladi.",
+        ingredients: "Fermentlangan tariq, suv, shakar, dolchin, leblebi."
+      }
+    ];
+
+    /* ========================================================================
+       C. MULTI-LANGUAGE DICTIONARY (UZ / RU / EN)
+       ======================================================================== */
+    const TRANSLATIONS = {
+      uz: {
+        top_banner: "Toshkent bo'ylab 30–45 daqiqada issiq yetkazib berish • 100% Halol Turk oshxonasi",
+        nav_home: "Bosh sahifa",
+        nav_dishes: "Taomlar",
+        nav_desserts: "Turk shirinliklari",
+        nav_drinks: "Ichimliklar",
+        nav_about: "Biz haqimizda",
+        nav_contact: "Aloqa",
+        nav_cart: "Savat",
+        nav_auth: "Kirish / Ro‘yxatdan o‘tish",
+        hero_badge: "Istanbuldan Toshkentga — Haqiqiy Usmonli Ta'mi",
+        hero_title: "Turkiyaning betakror ta'mlari",
+        hero_subtitle: "Ko‘mirda pishirilgan shohona kaboblar, qo‘lda ochilgan issiq pide, Antep pistali baklava va an’anaviy turk choyi — barchasi bir zumda dasturxoningizda.",
+        hero_cta: "Buyurtma berish",
+        hero_secondary: "Restoran haqida",
+        hero_stat1: "Milliy taomlar",
+        hero_stat2: "Halol go'sht",
+        hero_stat3: "Tezkor yetkazish",
+        catalog_tag: "Shohona Menyu • 63 Xil Milliy Taom",
+        catalog_title: "Turk Oshxonasi Katalogi",
+        catalog_desc: "Har bir taom Istanbulning mohir oshpazlari retsepti asosida yangi va sara masalliqlardan tayyorlanadi.",
+        sort_label: "Saralash:",
+        sort_popular: "Mashhurligi bo'yicha",
+        sort_low: "Narx: Arzondan qimmatga",
+        sort_high: "Narx: Qimmatdan arzonga",
+        sort_az: "Nomi: A – Z",
+        cat_all: "Barchasi (63)",
+        cat_main: "Asosiy turk taomlari (29)",
+        cat_desserts: "Turk shirinliklari (15)",
+        cat_salads: "Salatlar va gazaklar (11)",
+        cat_drinks: "Ichimliklar (8)",
+        cat_fav: "Sevimlilar",
+        showing_text: "Ko'rsatilmoqda:",
+        dishes_unit: "ta taom",
+        reset_filters: "Filtrlarni tozalash",
+        buy_btn: "Sotib olish",
+        ingredients_label: "Tarkibi:",
+        currency: "so'm",
+        cart_title: "Sizning Savatingiz",
+        cart_subtotal: "Taomlar narxi:",
+        cart_delivery: "Yetkazib berish:",
+        cart_total: "Umumiy narx:",
+        checkout_btn: "Buyurtmani rasmiylashtirish",
+        cart_empty_title: "Savatingiz hozircha bo‘sh",
+        cart_empty_desc: "Katalogdan mazali turk taomlarini tanlab savatga qo‘shing!",
+        about_tag: "Biz Haqimizda • Usmonli An'analari",
+        about_title: "Har bir luqmada Bosfor nafasi va mehmondo‘stlik ruhi",
+        contact_tag: "Biz Bilan Bog'laning",
+        contact_title: "Aloqa va Savollar",
+        tab_register: "Ro‘yxatdan o‘tish",
+        tab_login: "Kirish"
+      },
+      ru: {
+        top_banner: "Горячая доставка по Ташкенту за 30–45 минут • 100% Халяль Турецкая кухня",
+        nav_home: "Главная",
+        nav_dishes: "Блюда",
+        nav_desserts: "Турецкие сладости",
+        nav_drinks: "Напитки",
+        nav_about: "О нас",
+        nav_contact: "Контакты",
+        nav_cart: "Корзина",
+        nav_auth: "Войти / Регистрация",
+        hero_badge: "Из Стамбула в Ташкент — Настоящий Османский Вкус",
+        hero_title: "Неповторимые вкусы Турции",
+        hero_subtitle: "Королевские кебабы на углях, горячее пиде ручной работы, фисташковая пахлава из Газиантепа и традиционный турецкий чай.",
+        hero_cta: "Заказать сейчас",
+        hero_secondary: "О ресторане",
+        hero_stat1: "Национальных блюд",
+        hero_stat2: "Халяль мясо",
+        hero_stat3: "Быстрая доставка",
+        catalog_tag: "Королевское Меню • 63 Национальных Блюда",
+        catalog_title: "Каталог Турецкой Кухни",
+        catalog_desc: "Каждое блюдо готовится по старинным рецептам стамбульских шеф-поваров из свежайших ингредиентов.",
+        sort_label: "Сортировка:",
+        sort_popular: "По популярности",
+        sort_low: "Цена: по возрастанию",
+        sort_high: "Цена: по убыванию",
+        sort_az: "Название: А – Я",
+        cat_all: "Все (63)",
+        cat_main: "Основные блюда (29)",
+        cat_desserts: "Турецкие сладости (15)",
+        cat_salads: "Салаты и мезе (11)",
+        cat_drinks: "Напитки (8)",
+        cat_fav: "Избранное",
+        showing_text: "Показано:",
+        dishes_unit: "блюд",
+        reset_filters: "Сбросить фильтры",
+        buy_btn: "В корзину",
+        ingredients_label: "Состав:",
+        currency: "сум",
+        cart_title: "Ваша Корзина",
+        cart_subtotal: "Стоимость блюд:",
+        cart_delivery: "Доставка:",
+        cart_total: "Итого:",
+        checkout_btn: "Оформить заказ",
+        cart_empty_title: "Ваша корзина пуста",
+        cart_empty_desc: "Выберите вкусные турецкие блюда из каталога!",
+        about_tag: "О Нас • Османские Традиции",
+        about_title: "Дыхание Босфора и дух гостеприимства в каждом кусочке",
+        contact_tag: "Свяжитесь с Нами",
+        contact_title: "Контакты и Вопросы",
+        tab_register: "Регистрация",
+        tab_login: "Вход"
+      },
+      en: {
+        top_banner: "Hot delivery across Tashkent in 30–45 mins • 100% Halal Turkish Cuisine",
+        nav_home: "Home",
+        nav_dishes: "Main Dishes",
+        nav_desserts: "Turkish Sweets",
+        nav_drinks: "Drinks",
+        nav_about: "About Us",
+        nav_contact: "Contact",
+        nav_cart: "Cart",
+        nav_auth: "Login / Register",
+        hero_badge: "From Istanbul to Tashkent — Authentic Ottoman Taste",
+        hero_title: "Unique Flavors of Turkey",
+        hero_subtitle: "Charcoal-grilled royal kebabs, hand-stretched hot pide, Antep pistachio baklava, and traditional Turkish tea delivered straight to your table.",
+        hero_cta: "Order Now",
+        hero_secondary: "About Restaurant",
+        hero_stat1: "Authentic Dishes",
+        hero_stat2: "Halal Certified",
+        hero_stat3: "Fast Delivery",
+        catalog_tag: "Royal Menu • 63 Authentic Dishes",
+        catalog_title: "Turkish Cuisine Catalog",
+        catalog_desc: "Every dish is crafted from scratch using fresh ingredients and authentic recipes by our Istanbul master chefs.",
+        sort_label: "Sort by:",
+        sort_popular: "Most Popular",
+        sort_low: "Price: Low to High",
+        sort_high: "Price: High to Low",
+        sort_az: "Name: A – Z",
+        cat_all: "All (63)",
+        cat_main: "Main Dishes (29)",
+        cat_desserts: "Turkish Desserts (15)",
+        cat_salads: "Salads & Mezze (11)",
+        cat_drinks: "Drinks (8)",
+        cat_fav: "Favorites",
+        showing_text: "Showing:",
+        dishes_unit: "dishes",
+        reset_filters: "Reset filters",
+        buy_btn: "Add to Cart",
+        ingredients_label: "Ingredients:",
+        currency: "UZS",
+        cart_title: "Your Shopping Cart",
+        cart_subtotal: "Subtotal:",
+        cart_delivery: "Delivery:",
+        cart_total: "Total:",
+        checkout_btn: "Proceed to Checkout",
+        cart_empty_title: "Your cart is currently empty",
+        cart_empty_desc: "Explore our catalog and add authentic Turkish dishes!",
+        about_tag: "About Us • Ottoman Heritage",
+        about_title: "The Spirit of Bosphorus Hospitality in Every Bite",
+        contact_tag: "Get In Touch",
+        contact_title: "Contact & Inquiries",
+        tab_register: "Register",
+        tab_login: "Login"
+      }
+    };
+
+    /* ========================================================================
+       D. APPLICATION STATE (LOCALSTORAGE PERSISTED)
+       ======================================================================== */
+    let state = {
+      lang: localStorage.getItem('it_lang') || 'uz',
+      theme: localStorage.getItem('it_theme') || 'light',
+      category: 'all',
+      search: '',
+      sort: 'default',
+      cart: JSON.parse(localStorage.getItem('it_cart') || '[]'),
+      favorites: JSON.parse(localStorage.getItem('it_favs') || '[]'),
+      user: JSON.parse(localStorage.getItem('it_user') || 'null'),
+      registeredUsers: JSON.parse(localStorage.getItem('it_users_db') || '[]')
+    };
+
+    const DELIVERY_FEE = 15000;
+
+    /* ========================================================================
+       E. UTILITY HELPERS
+       ======================================================================== */
+    function formatPrice(num) {
+      const unit = TRANSLATIONS[state.lang]?.currency || "so'm";
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + unit;
+    }
+
+    function saveState() {
+      localStorage.setItem('it_cart', JSON.stringify(state.cart));
+      localStorage.setItem('it_favs', JSON.stringify(state.favorites));
+      localStorage.setItem('it_user', JSON.stringify(state.user));
+      localStorage.setItem('it_users_db', JSON.stringify(state.registeredUsers));
+      localStorage.setItem('it_lang', state.lang);
+      localStorage.setItem('it_theme', state.theme);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-red-600 text-white border-red-400'
+        : 'bg-obsidian text-white border-gold';
+      const icon = type === 'error'
+        ? '<i class="fa-solid fa-circle-exclamation text-white"></i>'
+        : '<i class="fa-solid fa-circle-check text-gold"></i>';
+
+      toast.className = `toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-2xl border ${bgClass} text-xs sm:text-sm font-semibold`;
+      toast.innerHTML = `${icon}<span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /* ========================================================================
+       F. CATALOG RENDERING & FILTERING ENGINE
+       ======================================================================== */
+    function getCategoryLabel(cat) {
+      const map = {
+        uz: { main: "Asosiy taom", desserts: "Shirinlik", salads: "Salat & Gazak", drinks: "Ichimlik" },
+        ru: { main: "Основное", desserts: "Сладости", salads: "Салат / Мезе", drinks: "Напиток" },
+        en: { main: "Main Dish", desserts: "Dessert", salads: "Salad & Mezze", drinks: "Drink" }
+      };
+      return map[state.lang][cat] || cat;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const emptyState = document.getElementById('emptyCatalogState');
+      const visibleCountEl = document.getElementById('visibleCount');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      let filtered = DISHES.filter(dish => {
+        // Category or Favorites filter
+        if (state.category === 'favorites') {
+          if (!state.favorites.includes(dish.id)) return false;
+        } else if (state.category !== 'all') {
+          if (dish.category !== state.category) return false;
+        }
+
+        // Search query filter
+        if (state.search.trim() !== '') {
+          const q = state.search.toLowerCase();
+          const matchName = dish.name.toLowerCase().includes(q);
+          const matchDesc = dish.desc.toLowerCase().includes(q);
+          const matchIng  = dish.ingredients.toLowerCase().includes(q);
+          if (!matchName && !matchDesc && !matchIng) return false;
+        }
+        return true;
+      });
+
+      // Sorting
+      if (state.sort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.sort === 'name-asc') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        filtered.sort((a, b) => b.popular - a.popular);
+      }
+
+      visibleCountEl.textContent = filtered.length;
+      if (state.category !== 'all' || state.search.trim() !== '') {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const buyText = TRANSLATIONS[state.lang].buy_btn;
+      const ingLabel = TRANSLATIONS[state.lang].ingredients_label;
+
+      grid.innerHTML = filtered.map(dish => {
+        const isFav = state.favorites.includes(dish.id);
+        const fallbackUrl = `https://placehold.co/800x600/1C1C1F/D4AF37?text=${encodeURIComponent(dish.name)}`;
+
+        return `
+          <article class="dish-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <!-- Image Container -->
+              <div class="relative h-56 overflow-hidden bg-zinc-900 cursor-pointer" onclick="openDishModal(${dish.id})">
+                <img src="${dish.image}"
+                     alt="${dish.name}"
+                     loading="lazy"
+                     onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                     class="dish-card-img w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20"></div>
+
+                <!-- Category Badge -->
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-xs text-gold border border-gold/40 text-[11px] font-bold tracking-wide">
+                  ${getCategoryLabel(dish.category)}
+                </span>
+
+                <!-- Favorite Heart Button -->
+                <button type="button"
+                  onclick="event.stopPropagation(); toggleFavorite(${dish.id})"
+                  aria-label="Sevimlilarga qo'shish"
+                  class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 dark:bg-obsidian/90 flex items-center justify-center shadow-md hover:scale-110 transition ${isFav ? 'text-crimson' : 'text-zinc-400 hover:text-crimson'}">
+                  <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart text-base"></i>
+                </button>
+
+                <!-- Price Tag Overlay -->
+                <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between">
+                  <span class="px-3.5 py-1.5 rounded-xl bg-crimson text-white font-extrabold text-sm shadow-lg border border-gold/40">
+                    ${formatPrice(dish.price)}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 space-y-2.5">
+                <h3 onclick="openDishModal(${dish.id})"
+                    class="font-display font-bold text-lg text-zinc-900 dark:text-white group-hover:text-crimson dark:group-hover:text-gold transition cursor-pointer line-clamp-1">
+                  ${dish.name}
+                </h3>
+
+                <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 line-clamp-2 leading-relaxed">
+                  ${dish.desc}
+                </p>
+
+                <div class="pt-1.5 border-t border-beige-border dark:border-obsidian-border">
+                  <p class="text-[11px] text-zinc-500 dark:text-zinc-400 line-clamp-2 leading-snug">
+                    <strong class="text-zinc-700 dark:text-gold">${ingLabel}</strong> ${dish.ingredients}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer CTA -->
+            <div class="px-5 pb-5 pt-1 flex items-center gap-2">
+              <button type="button" onclick="addToCart(${dish.id})"
+                class="flex-1 bg-crimson hover:bg-crimson-dark active:scale-95 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-md transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>${buyText}</span>
+              </button>
+              <button type="button" onclick="openDishModal(${dish.id})" aria-label="Batafsil"
+                class="w-11 h-11 rounded-xl border border-beige-border dark:border-obsidian-border hover:border-gold flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:text-gold transition">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ========================================================================
+       G. DISH QUICK-VIEW MODAL
+       ======================================================================== */
+    function openDishModal(id) {
+      const dish = DISHES.find(d => d.id === id);
+      if (!dish) return;
+      const modal = document.getElementById('dishDetailModal');
+      const content = document.getElementById('dishDetailContent');
+      const fallbackUrl = `https://placehold.co/800x600/1C1C1F/D4AF37?text=${encodeURIComponent(dish.name)}`;
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div class="relative h-64 md:h-full bg-obsidian">
+            <img src="${dish.image}" alt="${dish.name}"
+                 onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                 class="w-full h-full object-cover" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/85 text-gold border border-gold/40 text-xs font-bold">
+              ${getCategoryLabel(dish.category)}
+            </span>
+          </div>
+          <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-display font-extrabold text-2xl text-zinc-900 dark:text-white">${dish.name}</h3>
+                <button onclick="closeDishModal()" class="w-8 h-8 rounded-full bg-beige dark:bg-obsidian flex items-center justify-center hover:text-crimson">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <p class="text-xl font-extrabold text-crimson dark:text-gold mt-2">${formatPrice(dish.price)}</p>
+              <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-4 leading-relaxed">${dish.desc}</p>
+              <div class="mt-4 p-3.5 rounded-2xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border">
+                <p class="text-xs font-bold uppercase text-gold-dark dark:text-gold mb-1">${TRANSLATIONS[state.lang].ingredients_label}</p>
+                <p class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">${dish.ingredients}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 pt-2">
+              <button onclick="addToCart(${dish.id}); closeDishModal();"
+                class="flex-1 btn-gold-shimmer py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg">
+                <i class="fa-solid fa-cart-plus"></i>
+                <span>${TRANSLATIONS[state.lang].buy_btn}</span>
+              </button>
+              <button onclick="toggleFavorite(${dish.id}); openDishModal(${dish.id});"
+                class="w-12 h-12 rounded-xl border border-beige-border dark:border-obsidian-border flex items-center justify-center text-crimson text-lg">
+                <i class="${state.favorites.includes(dish.id) ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDishModal() {
+      const modal = document.getElementById('dishDetailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ========================================================================
+       H. FAVORITES (WISHLIST) LOGIC
+       ======================================================================== */
+    function toggleFavorite(id) {
+      const idx = state.favorites.indexOf(id);
+      const dish = DISHES.find(d => d.id === id);
+      if (idx === -1) {
+        state.favorites.push(id);
+        showToast(`❤️ "${dish.name}" sevimlilarga qo'shildi!`);
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast(`"${dish.name}" sevimlilardan olib tashlandi`);
+      }
+      saveState();
+      updateBadges();
+      renderCatalog();
+    }
+
+    function updateBadges() {
+      const favCount = state.favorites.length;
+      document.getElementById('favBadge').textContent = favCount;
+      document.getElementById('tabFavCount').textContent = favCount;
+
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+      document.getElementById('drawerCartCount').textContent = totalItems;
+    }
+
+    /* ========================================================================
+       I. SHOPPING CART & CHECKOUT LOGIC
+       ======================================================================== */
+    function addToCart(id) {
+      const dish = DISHES.find(d => d.id === id);
+      if (!dish) return;
+
+      const existing = state.cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: dish.id, qty: 1 });
+      }
+      saveState();
+      updateBadges();
+      renderCart();
+      showToast(`🛒 "${dish.name}" savatga qo'shildi!`);
+    }
+
+    function updateCartQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter(i => i.id !== id);
+      }
+      saveState();
+      updateBadges();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      state.cart = state.cart.filter(i => i.id !== id);
+      saveState();
+      updateBadges();
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const deliveryEl = document.getElementById('cartDelivery');
+      const totalEl = document.getElementById('cartTotal');
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+            <div class="w-20 h-20 rounded-full bg-beige dark:bg-obsidian flex items-center justify-center text-3xl text-zinc-400">
+              🛒
+            </div>
+            <h4 class="font-display font-bold text-lg">${TRANSLATIONS[state.lang].cart_empty_title}</h4>
+            <p class="text-xs text-zinc-500 max-w-xs">${TRANSLATIONS[state.lang].cart_empty_desc}</p>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let subtotal = 0;
+
+      container.innerHTML = state.cart.map(cartItem => {
+        const dish = DISHES.find(d => d.id === cartItem.id);
+        if (!dish) return '';
+        const itemTotal = dish.price * cartItem.qty;
+        subtotal += itemTotal;
+        const fallbackUrl = `https://placehold.co/200x200/1C1C1F/D4AF37?text=Dish`;
+
+        return `
+          <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-beige dark:bg-obsidian border border-beige-border dark:border-obsidian-border">
+            <img src="${dish.image}" alt="${dish.name}"
+                 onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                 class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-bold text-sm truncate">${dish.name}</h4>
+              <p class="text-xs text-crimson dark:text-gold font-bold mt-0.5">${formatPrice(dish.price)}</p>
+              <div class="flex items-center gap-2 mt-2">
+                <button type="button" onclick="updateCartQty(${dish.id}, -1)"
+                  class="w-7 h-7 rounded-lg bg-white dark:bg-obsidian-card border border-beige-border dark:border-obsidian-border font-bold text-sm hover:border-crimson transition">-</button>
+                <span class="text-xs font-extrabold w-6 text-center">${cartItem.qty}</span>
+                <button type="button" onclick="updateCartQty(${dish.id}, 1)"
+                  class="w-7 h-7 rounded-lg bg-white dark:bg-obsidian-card border border-beige-border dark:border-obsidian-border font-bold text-sm hover:border-gold transition">+</button>
+              </div>
+            </div>
+            <div class="flex flex-col items-end justify-between h-16">
+              <button type="button" onclick="removeFromCart(${dish.id})" aria-label="O'chirish"
+                class="text-zinc-400 hover:text-crimson transition text-sm">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <span class="text-xs font-extrabold">${formatPrice(itemTotal)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const delivery = subtotal >= 250000 ? 0 : DELIVERY_FEE;
+      const grandTotal = subtotal + delivery;
+
+      subtotalEl.textContent = formatPrice(subtotal);
+      deliveryEl.textContent = delivery === 0 ? "Bepul (250 000+)" : formatPrice(delivery);
+      totalEl.textContent = formatPrice(grandTotal);
+      document.getElementById('checkoutModalTotal').textContent = formatPrice(grandTotal);
+    }
+
+    function openCartDrawer() {
+      renderCart();
+      document.getElementById('cartOverlay').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartOverlay').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+    }
+
+    function openCheckoutModal() {
+      if (state.cart.length === 0) return;
+      closeCartDrawer();
+      if (state.user) {
+        document.getElementById('chkName').value = `${state.user.firstName} ${state.user.lastName}`;
+        document.getElementById('chkPhone').value = state.user.phone || '';
+      }
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeSuccessModal() {
+      const modal = document.getElementById('orderSuccessModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ========================================================================
+       J. AUTHENTICATION (REGISTER & LOGIN WITH VALIDATION)
+       ======================================================================== */
+    function openAuthModal() {
+      const modal = document.getElementById('authModal');
+      const loggedInView = document.getElementById('loggedInView');
+      const formsView = document.getElementById('authFormsView');
+      document.getElementById('authErrorBox').classList.add('hidden');
+
+      if (state.user) {
+        loggedInView.classList.remove('hidden');
+        formsView.classList.add('hidden');
+        document.getElementById('profileFullName').textContent = `${state.user.firstName} ${state.user.lastName}`;
+        document.getElementById('profileEmail').textContent = state.user.email;
+        document.getElementById('profilePhone').textContent = state.user.phone;
+      } else {
+        loggedInView.classList.add('hidden');
+        formsView.classList.remove('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(tab) {
+      const regForm = document.getElementById('registerForm');
+      const logForm = document.getElementById('loginForm');
+      const regBtn = document.getElementById('tabRegisterBtn');
+      const logBtn = document.getElementById('tabLoginBtn');
+      document.getElementById('authErrorBox').classList.add('hidden');
+
+      if (tab === 'register') {
+        regForm.classList.remove('hidden');
+        logForm.classList.add('hidden');
+        regBtn.className = "py-2.5 rounded-xl text-sm font-bold bg-crimson text-white shadow transition";
+        logBtn.className = "py-2.5 rounded-xl text-sm font-bold text-zinc-600 dark:text-zinc-300 transition";
+      } else {
+        regForm.classList.add('hidden');
+        logForm.classList.remove('hidden');
+        logBtn.className = "py-2.5 rounded-xl text-sm font-bold bg-crimson text-white shadow transition";
+        regBtn.className = "py-2.5 rounded-xl text-sm font-bold text-zinc-600 dark:text-zinc-300 transition";
+      }
+    }
+
+    function updateAuthUI() {
+      const label = document.getElementById('authBtnLabel');
+      const mobileLabel = document.getElementById('mobileAuthBtnLabel');
+      if (state.user) {
+        const displayName = `${state.user.firstName} ${state.user.lastName[0]}.`;
+        label.textContent = displayName;
+        mobileLabel.textContent = displayName;
+      } else {
+        const defaultText = TRANSLATIONS[state.lang].nav_auth;
+        label.textContent = defaultText;
+        mobileLabel.textContent = defaultText;
+      }
+    }
+
+    function logoutUser() {
+      state.user = null;
+      saveState();
+      updateAuthUI();
+      closeAuthModal();
+      showToast("Tizimdan muvaffaqiyatli chiqdingiz.");
+    }
+
+    /* ========================================================================
+       K. HERO AUTO-PLAYING CAROUSEL
+       ======================================================================== */
+    let currentSlide = 0;
+    let slideInterval;
+
+    function goToSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.dot-btn');
+      currentSlide = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentSlide);
+      });
+
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.className = "dot-btn w-8 h-2.5 rounded-full bg-gold transition-all";
+        } else {
+          dot.className = "dot-btn w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all";
+        }
+      });
+    }
+
+    function startCarousel() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(() => goToSlide(currentSlide + 1), 5500);
+    }
+
+    /* ========================================================================
+       L. THEME (DARK / LIGHT) & LANGUAGE SWITCHER
+       ======================================================================== */
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        icon.className = 'fa-solid fa-sun text-base';
+      } else {
+        html.classList.remove('dark');
+        icon.className = 'fa-solid fa-moon text-base';
+      }
+    }
+
+    function applyTranslations() {
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.uz;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      updateAuthUI();
+      renderCatalog();
+      renderCart();
+    }
+
+    /* ========================================================================
+       M. NAVIGATION & FILTER HELPERS
+       ======================================================================== */
+    function setActiveCategoryPill(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const isTarget = btn.getAttribute('data-cat') === cat;
+        if (isTarget) {
+          btn.classList.add('bg-crimson', 'text-white', 'shadow-md');
+          btn.classList.remove('bg-beige', 'dark:bg-obsidian');
+        } else {
+          btn.classList.remove('bg-crimson', 'text-white', 'shadow-md');
+          btn.classList.add('bg-beige', 'dark:bg-obsidian');
+        }
+      });
+      renderCatalog();
+    }
+
+    function filterByNavCategory(cat) {
+      setActiveCategoryPill(cat);
+    }
+
+    function quickSearch(term) {
+      const input = document.getElementById('searchInput');
+      input.value = term;
+      state.search = term;
+      state.category = 'all';
+      setActiveCategoryPill('all');
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAllFilters() {
+      state.category = 'all';
+      state.search = '';
+      state.sort = 'default';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('sortSelect').value = 'default';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      setActiveCategoryPill('all');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    /* ========================================================================
+       N. EVENT LISTENERS & INITIALIZATION
+       ======================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initial Theme & Language
+      document.getElementById('langSwitcher').value = state.lang;
+      applyTheme();
+      applyTranslations();
+      updateBadges();
+      startCarousel();
+
+      // Theme Toggle
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      // Language Switcher
+      document.getElementById('langSwitcher').addEventListener('change', (e) => {
+        state.lang = e.target.value;
+        saveState();
+        applyTranslations();
+      });
+
+      // Mobile Menu Toggle
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      // Hero Carousel Controls
+      document.getElementById('prevSlide').addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+        startCarousel();
+      });
+      document.getElementById('nextSlide').addEventListener('click', () => {
+        goToSlide(currentSlide + 1);
+        startCarousel();
+      });
+      document.querySelectorAll('.dot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          goToSlide(Number(btn.getAttribute('data-slide')));
+          startCarousel();
+        });
+      });
+
+      // Category Tabs
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setActiveCategoryPill(btn.getAttribute('data-cat'));
+        });
+      });
+
+      // Search Input
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', state.search.length === 0);
+        renderCatalog();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.search = '';
+        clearSearchBtn.classList.add('hidden');
+        renderCatalog();
+      });
+
+      // Sort Dropdown
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderCatalog();
+      });
+
+      // Reset Filters
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+
+      // Cart Drawer Events
+      document.getElementById('cartOpenBtn').addEventListener('click', openCartDrawer);
+      document.getElementById('cartCloseBtn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cartOverlay').addEventListener('click', closeCartDrawer);
+      document.getElementById('proceedCheckoutBtn').addEventListener('click', openCheckoutModal);
+
+      // Checkout Submission
+      document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('chkName').value.trim();
+        const phone = document.getElementById('chkPhone').value.trim();
+        const address = document.getElementById('chkAddress').value.trim();
+
+        if (!name || !phone || !address) {
+          showToast("Iltimos, barcha maydonlarni to'ldiring!", "error");
+          return;
+        }
+
+        const orderNum = "IT-" + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('orderNumberBadge').textContent = `Buyurtma #${orderNum}`;
+
+        state.cart = [];
+        saveState();
+        updateBadges();
+        renderCart();
+        closeCheckoutModal();
+
+        const successModal = document.getElementById('orderSuccessModal');
+        successModal.classList.remove('hidden');
+        successModal.classList.add('flex');
+      });
+
+      // Auth Modal Events
+      document.getElementById('authOpenBtn').addEventListener('click', openAuthModal);
+
+      // Registration Form Validation & Submission
+      document.getElementById('registerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const firstName = document.getElementById('regFirstName').value.trim();
+        const lastName  = document.getElementById('regLastName').value.trim();
+        const phone     = document.getElementById('regPhone').value.trim();
+        const email     = document.getElementById('regEmail').value.trim();
+        const password  = document.getElementById('regPassword').value;
+        const errorBox  = document.getElementById('authErrorBox');
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!firstName || !lastName || !phone || !email || !password) {
+          errorBox.textContent = "Barcha maydonlarni to'ldirish majburiy!";
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        if (!emailRegex.test(email)) {
+          errorBox.textContent = "Email manzili noto'g'ri kiritildi!";
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        if (phone.replace(/\D/g, '').length < 9) {
+          errorBox.textContent = "Telefon raqam kamida 9 ta raqamdan iborat bo'lishi kerak!";
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        if (password.length < 6) {
+          errorBox.textContent = "Parol kamida 6 ta belgidan iborat bo'lishi kerak!";
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        const newUser = { firstName, lastName, phone, email, password };
+        state.registeredUsers.push(newUser);
+        state.user = newUser;
+        saveState();
+        updateAuthUI();
+        closeAuthModal();
+        showToast(`Xush kelibsiz, ${firstName}! Ro'yxatdan o'tish muvaffaqiyatli yakunlandi.`);
+      });
+
+      // Login Form Validation & Submission
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const identifier = document.getElementById('loginIdentifier').value.trim();
+        const password   = document.getElementById('loginPassword').value;
+        const errorBox   = document.getElementById('authErrorBox');
+
+        if (!identifier || !password) {
+          errorBox.textContent = "Email/telefon va parolni kiriting!";
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        const found = state.registeredUsers.find(u =>
+          (u.email.toLowerCase() === identifier.toLowerCase() || u.phone === identifier) &&
+          u.password === password
+        );
+
+        if (found) {
+          state.user = found;
+          saveState();
+          updateAuthUI();
+          closeAuthModal();
+          showToast(`Xush kelibsiz, ${found.firstName}!`);
+        } else if (password.length >= 6) {
+          // Graceful demo fallback if user hasn't registered beforehand
+          const demoName = identifier.split('@')[0] || "Mehmon";
+          state.user = {
+            firstName: demoName.charAt(0).toUpperCase() + demoName.slice(1),
+            lastName: "Mijoz",
+            phone: "+998 90 000 00 00",
+            email: identifier.includes('@') ? identifier : `${identifier}@istanbultaste.uz`
+          };
+          saveState();
+          updateAuthUI();
+          closeAuthModal();
+          showToast(`Xush kelibsiz, ${state.user.firstName}!`);
+        } else {
+          errorBox.textContent = "Login yoki parol noto'g'ri!";
+          errorBox.classList.remove('hidden');
+        }
+      });
+
+      // Contact & Newsletter Forms
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast("Xabaringiz yuborildi! Tez orada operatorimiz bog'lanadi.");
+      });
+
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast("Obuna bo'lganingiz uchun rahmat! 20% promo-kod: ISTANBUL20");
+      });
+    });
+  </script>
+</body>
+</html>
